@@ -1,0 +1,164 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:30px 20px;
+  background-color:#670626;
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+.nav h1{
+  font-size:30px;
+  font-family: 'Times New Roman', Times, serif;
+  font-style: italic;
+  
+  
+}
+.links{
+  display:flex;
+  
+  gap:70px;
+  list-style:none;
+  margin:0;
+  padding:0;
+  
+}
+.links a{
+  color:white;
+  font-size:20px;
+  text-decoration:none;
+  
+}
+.links a:hover{
+  text-decoration: underline;
+}
+.menu-btn{
+  color:white;
+  background-color:green;
+  padding:16px 20px;
+  border-radius:16px;
+  border:none;
+  cursor:pointer;
+  display:none;
+  
+}
+.home{
+  width:100%;
+  padding:30px;
+  min-height:100vh;
+background-color:#BAD787;
+display:flex;
+
+
+}
+.image{
+  display:flex;
+  justify-content:flex-end;
+  width:30%;
+  height:auto;
+  margin-left:auto;
+  padding:20px;
+  gap:20px;
+  
+  
+}
+.imagee{
+  width:100%;
+  height:100%;
+  
+  object-fit:cover;
+  object-position: center;
+  border-radius:30px;
+   
+  
+}
+
+.caption h1{
+  font-size:50px;
+  font-family:'Poppins',sans-serif;
+  color:black;
+  margin-top:60px;
+  width:40%;
+
+}
+.caption p {
+  font-size:20px;
+  color:black;
+  margin-top:70px;
+}
+
+
+h1 span{
+  font-style:italic;
+  font-weight: 30px;
+  font-size:55px;
+  color:#670626;
+font-style:italic;
+text-shadow:0 0 2px bisque;
+  
+}
+.p p{
+  color:black;
+  font-size:20px;
+  font-weight:bold;
+  font-style: italic;
+  line-height:1.5;
+  width:30%;
+  margin-top:30px;
+}
+.head p{
+ font-style:italic;
+  font-size:17px;
+  padding-left:0;
+  letter-spacing: 1px;
+  margin:0;
+}
+@media (max-width:700px){
+  .menu-btn{
+    display:block;
+
+  }
+  .links{
+    display:none;
+    
+    top:100%;
+    left:0;
+    right:0;
+    flex-direction:column;
+    gap:0;
+    position:absolute;
+    background-color:rgb(228, 255, 186);
+    justify-content:flex-end;
+    color:black;
+    padding:20px 30px;
+    width:45%;
+    border-radius:16px;
+    box-shadow:0px 8px 25px bisque;
+    
+    
+
+
+  }
+.links.open{
+  display:flex;
+}
+.links a{
+  padding:15px 30px;
+  border:none;
+  gap:20px;
+cursor:pointer;
+  color:black;
+  font-size:16px;
+
+
+}
+
+}
