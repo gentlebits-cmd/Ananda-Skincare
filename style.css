@@ -480,8 +480,9 @@ position:absolute;
     width:100%;
   }
   .image .imagee{
-    width:400px;
-    height:350px;
+    width:350px;
+    height:400px;
+    object-fit:contain;
   }
   .caption {
     display:flex;
