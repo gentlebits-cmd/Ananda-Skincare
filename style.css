@@ -7,10 +7,12 @@
 html{
   scroll-behavior:smooth;
 }
-body{
+html,body{
   width:100%;
-  overflow-x:hidden;
+  overflow-x:clip;
   font-family:"Times New Roman",serif;
+  margin:0;
+  padding:0;
 }
 .nav{
   width:100%;
@@ -46,6 +48,11 @@ body{
   display:none;
 
 }
+.hero{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+}
 .home{
   width:100%;
   min-height:86vh;
@@ -53,11 +60,14 @@ body{
   display:flex;
   align-items:flex-start;
   justify-content:space-between;
-  background-color:pink;
+  background-color:bisque;
 }
+
 .caption p{
   font-size:1.5vw;
+  font-style:italic;
   margin-bottom:4vh;
+  font-weight:bold;
 
 }
 .caption h1{
@@ -71,7 +81,8 @@ body{
 }
 .caption h1 span{
   font-style:italic;
-  color:#670626;
+  color:green;
+  text-shadow:rgb(0 8px 25px,bisque);
   
 
 }
@@ -83,18 +94,313 @@ body{
   color:black;
   font-weight:bold;
 }
-.image{
-  width:42vw;
-  height:72vh;
-  display:flex;
-  gap:2vw;
-  border-radius:2vh;
+button {
+padding:15px 20px;
+background-color:green;
+color:white;
+border:none;
+border-radius:16px;
+font-size:18px;
+font-weight:bold;
+
 }
-.imagee{
+
+.image{
+  height:420px;
+
+}
+.image img{
+
+  border-radius:16px;
+  display:block;
+    width:500px;
+  height:auto;
+  object-fit:cover;
+
+}
+.shoping{
+  padding:50px 5%;
+  background:bisque;
+}
+.shoping h2{
+  font-size:32px;
+  color:#670626;
+  text-align:center;
+
+}
+.filters{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:30px;
+  margin: 20px 30px;
+}
+.filter-btn{
+  padding:8px 22px;
+  border:1px solid black;
+  background:transparent;
+  border-radius:16px;
+  font-size:16px;
+  cursor:pointer;
+  color:black;
+}
+.filter-btn .active,.filter-btn:hover{
+background-color:green;
+color:white;
+}
+.products{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:24px;
+  max-width:1200px;
+  margin:0 auto;
+}
+
+.card{
+  flex:0 0 260px;
+  height: 420px;
+  border-radius:10px;
+  display:flex;
+  flex-direction:column;
+  background-color:white;
+  overflow:hidden;
+  transition:transform 0.3s ease,box-shadow 0.3s ease;
+
+
+
+}
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0  4px 12px green;
+}
+.card-img{
+  height:240px;
+  flex-shrink:0;
+  overflow:hidden;
+  
+  
+
+}
+.card-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  position:static;
+
+}
+.card-body{
   flex:1;
-height:100%;
-min-width:0;
-border-radius:2vh;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+
+}
+.card-body h3{
+  margin:0 0 4px;
+  font-size:20px;
+}
+.card-body p{
+  margin:0 0 8px;
+  font-size:14px;
+  color:#555;
+}
+.card-bottom{
+  margin-top:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+}
+.price{
+  font-weight:bold;
+  color:green;
+}
+.add-btn{
+  padding:8px 22px;
+  background-color:#670626;
+  color:white;
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.about{
+  padding:60px 0;
+  background-color:rgb(79,35,8);
+  width:100%;
+}
+.inner{
+  display:flex;
+  align-items:center;
+padding:0 5%;
+gap:30px;
+}
+
+.skinimage{
+  flex:1;
+}
+
+
+.skinimage img{
+  border-radius:16px;
+  width:100%;
+  height:500px;
+  max-width:350px;
+  object-fit:cover;
+}
+.about-heading{
+  flex:1;
+  font-size:25px;
+  color:white;
+  font-style:italic;
+}
+.paragraph{
+  flex:1;
+  width:45%;
+  font-size:16px;
+  line-height:1.7;
+  font-style: italic;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  color:white;
+}
+.inner > div{
+  flex:1 1 0;
+  min-width:0;
+  text-align:center;
+}
+#testimony{
+  background-color:bisque;
+  padding:50px 5%;
+  width:100%;
+  min-height:100vh;
+  
+}
+.testimonial_title{
+  font-size:30px;
+  text-align:center;
+  margin:30px 0px 30px 0px;
+}
+.slider{
+  position:relative;
+  width:320px;
+  margin:0 auto;
+}
+.container{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+}
+.cards{
+  display:none;
+width:320px;
+background-color:rgb(79,35,1);
+color:white;
+border:1px solid #ccc;
+border-radius:20px;
+overflow:hidden;
+text-align:center;
+padding:0 0 20px;
+ transition:transform 0.3s ease;
+}
+.cards.active{
+  display:block;
+
+}
+
+.cards img{
+  width:100%;
+  height:280px;
+  object-fit:cover;
+  display:block;
+}
+.cards h3{
+  margin:16px 0 4px;
+}
+.cards p{
+  padding:0 20px;
+  margin:0;
+  color:white;
+}
+.stars{
+  color:yellow;
+  margin-bottom:8px;
+}
+#prev,#next{
+
+top:168px;
+transform:translateY(-50%);
+width:48px;
+height:48px;
+border:none;
+border-radius:50%;
+background-color:rgb(79,35,1);
+color:white;
+font-size:16px;
+cursor:pointer;
+z-index:10;
+position:absolute;
+}
+.arrow-left{
+  left:10px;
+}
+.arrow-right{
+  right:10px;
+}
+.footer {
+  background: #670626;
+  color: white;
+  padding: 40px 5vw 0;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.footer-col {
+  flex: 1;
+  min-width: 200px;
+}
+
+.footer-col h3{
+  font-style:italic;
+  margin-bottom:12px;
+  font-size:30px;
+}
+.footer-col h4 {
+  margin-bottom: 12px;
+  font-size:26px;
+}
+
+.footer-col a {
+  display: block;
+  color:white;
+  font-weight: bold;
+  text-decoration: none;
+  margin-bottom: 8px;
+  opacity: 0.85;
+  font-size:18px;
+  transition: opacity 0.3s;
+}
+
+.footer-col a:hover {
+  opacity: 1;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 20px 0;
+  margin-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 18px;
 }
 @media (max-width:768px){
   .nav{
@@ -163,5 +469,35 @@ border-radius:2vh;
   .imagee{
     width:44vw;
     border-radius:5vw;
+  }
+  .hero{
+    display:grid;
+    grid-template-columns:1fr;
+    padding:20px 5vw;
+    text-align:center;
+  }
+  .caption{
+    width:100%;
+  }
+  .image .imagee{
+    width:400px;
+    height:350px;
+  }
+  .caption {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    width:100px;
+    
+  }
+  .caption p,.caption h1,.caption .p{
+    margin:0 0 12px;
+    width:100%;
+    
+  }
+  .inner{
+    display:flex;
+    flex-direction:column;
   }
 }
