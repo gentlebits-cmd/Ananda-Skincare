@@ -15,7 +15,7 @@
       <a href="#home">Home</a>
       <a href="#shop">Shop</a>
       <a href="#about">About</a>
-      <a href="#cart">Cart</a>
+      <a href="#" id="cartlink">Cart <span id="cartCount">0</span></a>
     </div>
 <button class="menu-btn" id="menuBtn">Menu</button>
     
@@ -59,7 +59,7 @@
         <p>soft cream wash,150ml</p>
         <div class="card-bottom">
           <span class="price">Rs.400</span>
-          <button class="add-btn">Add to cart</button>
+          <button class="add-btn" data-name="Milk Cleanser" data-price="400" data-image="images/milk.jpg">Add to cart</button>
         </div>
       </div>
     </div>
@@ -68,11 +68,11 @@
         <img src="images/gel.jpg">
       </div>
       <div class="card-body">
-        <h3>Gel cleanser</h3>
+        <h3>Gel Cleanser</h3>
         <p>oil-free,for oily skin,150ml</p>
         <div class="card-bottom">
           <span class="price">Rs.430</span>
-          <button class="add-btn">Add to cart</button>
+          <button class="add-btn" data-name="Gel Cleanser" data-price="430" data-image="images/gel.jpg">Add to cart</button>
         </div>
       </div>
  </div>
@@ -85,7 +85,7 @@
         <p>Balancing mist,200ml</p>
         <div class="card-bottom">
           <span class="price">Rs.340</span>
-          <button class="add-btn">Add to cart</button>
+          <button class="add-btn" data-name="Rose-water Toner" data-price="340" data-image="images/rosewater.jpg">Add to cart</button>
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@
         <p>Brightening,30ml</p>
         <div class="card-bottom">
           <span class="price">Rs.540</span>
-          <button class="add-btn">Add to cart</button>
+          <button class="add-btn" data-name="Vitamin C Serum" data-price="540" data-image="images/vitamin-c.jpg">Add to cart</button>
         </div>
       </div>
     </div>
@@ -111,7 +111,7 @@
         <p>overnight lip treatment,20g</p>
         <div class="card-bottom">
           <span class="price">Rs.400</span>
-          <button class="add-btn">Add to cart</button>
+          <button class="add-btn" data-name="Lip sleeping Mask" data-price="400" data-image="images/lipsleeping.jpg">Add to cart</button>
         </div>
       </div>
     </div>
@@ -124,7 +124,7 @@
         <p>pore and tone,30ml</p>
         <div class="card-bottom">
           <span class="price">Rs.450</span>
-          <button class="add-btn">Add to cart</button>
+          <button class="add-btn" data-name="Niacinamide 10%" data-price="450" data-image="images/nacid.jpg">Add to cart</button>
         </div>
       </div>
     </div>
@@ -137,7 +137,7 @@
         <p>Deep hydration,30ml</p>
         <div class="card-bottom">
           <span class="price">Rs.600</span>
-          <button class="add-btn">Add to cart</button>
+          <button class="add-btn" data-name="Hyaluronic Serum" data-price="600" data-image="images/hacid.jpg">Add to cart</button>
         </div>
       </div>
     </div>
@@ -146,11 +146,11 @@
         <img src="images/barrier.jpg">
       </div>
       <div class="card-body">
-        <h3>barrier Cream</h3>
+        <h3>Barrier Cream</h3>
         <p>ceremide moisturiser,50ml</p>
         <div class="card-bottom">
           <span class="price">Rs.700</span>
-          <button class="add-btn">Add to cart</button>
+          <button class="add-btn" data-name="Barrier Cream" data-price="700" data-image="images/barrier.jpg">Add to cart</button>
         </div>
       </div>
     </div>
@@ -163,7 +163,7 @@
         <p>Rich overnight cream,50ml</p>
         <div class="card-bottom">
           <span class="price">Rs.760</span>
-          <button class="add-btn">Add to cart</button>
+          <button class="add-btn" data-name="Night Repair Balm" data-price="760"  data-image="images/nightrepair.jpg">Add to cart</button>
         </div>
       </div>
     </div>
@@ -176,7 +176,7 @@
         <p>light, no white cast,50ml</p>
         <div class="card-bottom">
           <span class="price">Rs.800</span>
-          <button class="add-btn">Add to cart</button>
+          <button class="add-btn" data-name="Daily Sunscreen SPF 50" data-price="800" data-image="images/sunscreen.jpg">Add to cart</button>
         </div>
       </div>
     </div>
@@ -261,6 +261,55 @@
 </footer>
 
   </section>
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-head">
+      <h2>Your Cart</h2>
+      <button id="closeCart" aria-label="close cart">x</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+<div class="cart-foot">
+  <div class="line"><span>Subtotal</span><span>Rs.<span id="cartSubtotal">0</span></span></div>
+  <div class="line"><span>Delivery</span><span>Rs.<span id="cartDelivery">0</span></span></div>
+  <p class="hint" id="deliveryHint"></p>
+  <div class="line total"><span>Total</span><span> Rs.<span id="cartTotal">0</span></span></div>
+  <button class="checkout" id="checkoutBtn" disabled>Checkout</button>
+</div>
+  </aside>
+  <div class="modal" id="checkoutModal">
+  <div class="modal-box">
+    <h2>Delivery details</h2>
+
+    <form id="checkoutForm">
+      <label>Full name
+        <input type="text" id="custName" required>
+      </label>
+
+      <label>Phone
+        <input type="tel" id="custPhone" required>
+      </label>
+
+      <label>Address
+        <input type="text" id="custAddress" required>
+      </label>
+
+      <label>City
+        <input type="text" id="custCity" required>
+      </label>
+
+      <p class="modal-total">Total to pay: Rs. <span id="formTotal">0</span></p>
+
+      <button type="submit" class="checkout">Place order</button>
+      <button type="button" class="back-btn" id="closeCheckout">Back to cart</button>
+    </form>
+
+    <div class="success" id="successMsg" hidden>
+      <h2>Thank you!</h2>
+      <p>Your order is placed.</p>
+      <button type="button" class="checkout" id="doneBtn">Keep shopping</button>
+    </div>
+  </div>
+</div>
   <script src="script.js"></script>
 </body>
 </html>
