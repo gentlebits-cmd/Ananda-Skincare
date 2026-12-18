@@ -238,7 +238,7 @@
   <div class="footer-content">
     <div class="footer-col">
       <h3>Ananda Skin</h3>
-      <p>Natural skincare for glowing, healthy skin.</p>
+      <p>Discover the bliss within.</p>
     </div>
 
     <div class="footer-col">
@@ -246,7 +246,7 @@
       <a href="#">Home</a>
       <a href="#">Shop</a>
       <a href="#about">About</a>
-      <a href="#">Cart</a>
+      <a href="#" id="cartlink">Cart</a>
     </div>
 
     <div class="footer-col">
@@ -270,31 +270,31 @@
     </div>
     <div class="cart-items" id="cartItems"></div>
 <div class="cart-foot">
-  <div class="line"><span>Subtotal</span><span>Rs.<span id="cartSubtotal">0</span></span></div>
-  <div class="line"><span>Delivery</span><span>Rs.<span id="cartDelivery">0</span></span></div>
+  <div class="line"><span>Subtotal</span><span>Rs. <span class="amount"id="cartSubtotal">0</span></span></div>
+  <div class="line"><span>Delivery</span><span>Rs. <span class="amount" id="cartDelivery">0</span></span></div>
   <p class="hint" id="deliveryHint"></p>
-  <div class="line total"><span>Total</span><span> Rs.<span id="cartTotal">0</span></span></div>
+  <div class="line-total"><span>Total</span><span> Rs. <span class="amount" id="cartTotal">0</span></span></div>
   <button class="checkout" id="checkoutBtn" disabled>Checkout</button>
 </div>
   </aside>
   <div class="modal" id="checkoutModal">
   <div class="modal-box">
-    <h2>Delivery details</h2>
+    <h2 id="checkoutTitle">Delivery details</h2>
 
     <form id="checkoutForm">
-      <label>Full name
+      <label class="name">Full name
         <input type="text" id="custName" required>
       </label>
 
-      <label>Phone
+      <label class="name">Phone
         <input type="tel" id="custPhone" required>
       </label>
 
-      <label>Address
+      <label class="name">Address
         <input type="text" id="custAddress" required>
       </label>
 
-      <label>City
+      <label class="name">City
         <input type="text" id="custCity" required>
       </label>
 
@@ -305,9 +305,9 @@
     </form>
 
     <div class="success" id="successMsg" hidden>
-      <h2>Thank you!</h2>
+      <h2>Thank you♡</h2>
       <p>Your order is placed.</p>
-      <button type="button" class="checkout" id="doneBtn">Keep shopping</button>
+      <button class="checkout" id="doneBtn">Keep shopping</button>
     </div>
   </div>
 </div>

@@ -107,10 +107,10 @@ function renderCart() {
       <div>
         <b>${item.name}</b>
         <div class="qty">
-          <button data-action="minus" data-index="${index}">−</button>
+          <button class="cartbutton"data-action="minus" data-index="${index}">−</button>
           <span>${item.qty}</span>
-          <button data-action="plus" data-index="${index}">+</button>
-          <button class="remove" data-action="remove" data-index="${index}">Remove</button>
+          <button class="cartbutton" data-action="plus" data-index="${index}">+</button>
+          <button class="indexremove" data-action="remove" data-index="${index}">x</button>
         </div>
       </div>
       <b class="price">Rs. ${item.price * item.qty}</b>
@@ -123,13 +123,13 @@ function renderCart() {
 
   cartItems.innerHTML = html || "<p>Your cart is empty.</p>";
   cartSubtotal.textContent = subtotal;
-  cartDelivery.textContent = delivery === 0 ? "Free" : "Rs. " + delivery;
+  cartDelivery.textContent = delivery === 0 ? "Free" :  delivery;
   cartTotal.textContent = total;
   cartCount.textContent = count;
   checkoutBtn.disabled = count === 0;
 
   if (subtotal > 0 && delivery > 0) {
-    deliveryHint.textContent = "Add Rs. " + (FREE_DELIVERY_OVER - subtotal) + " more for free delivery";
+    deliveryHint.textContent = "Add Rs. " + ""+(FREE_DELIVERY_OVER - subtotal) + " more for free delivery";
   } else {
     deliveryHint.textContent = "";
   }
@@ -193,13 +193,16 @@ document.getElementById("closeCheckout").addEventListener("click", function () {
 checkoutForm.addEventListener("submit", function (e) {
   e.preventDefault();
     checkoutForm.hidden = true;
+     document.getElementById('checkoutTitle').hidden=true;
   successMsg.hidden = false;
   cart = [];
   renderCart();
 });
 document.getElementById("doneBtn").addEventListener("click", function () {
   checkoutModal.classList.remove("open");
+    document.getElementById('checkoutTitle').hidden=false;
   checkoutForm.reset();
   checkoutForm.hidden = false;
   successMsg.hidden = true;
+  
 });
