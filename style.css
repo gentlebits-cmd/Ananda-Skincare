@@ -534,7 +534,7 @@ cursor:pointer;
   .links a{
     display:none;
   }
-  #cartlink{
+  .linkofcart a{
     display:block;
     font-size:4vw;
     padding:1.2vh 5vw;
